@@ -14,16 +14,42 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_o5qli")
 
-[node name="TimeEdit" type="LineEdit" parent="."]
+[node name="AudioPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_0wfyh")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 30.0
+autostart = true
+
+[node name="HSplitContainer" type="HSplitContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+split_offset = 110
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HSplitContainer"]
+layout_mode = 2
+
+[node name="WebButton" type="Button" parent="HSplitContainer/VBoxContainer"]
+layout_mode = 2
+text = "Open Godot Web"
+
+[node name="Panel" type="Panel" parent="HSplitContainer"]
+layout_mode = 2
+
+[node name="TimeEdit" type="LineEdit" parent="HSplitContainer/Panel"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -64.0
+offset_left = -140.5
 offset_top = -96.0
-offset_right = 64.0
+offset_right = -12.5
 offset_bottom = -42.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -31,43 +57,32 @@ theme_override_fonts/font = SubResource("SystemFont_0wfyh")
 theme_override_font_sizes/font_size = 32
 text = "09:00"
 
-[node name="AudioPlayer" type="AudioStreamPlayer2D" parent="."]
-stream = ExtResource("2_0wfyh")
-
-[node name="EnableButton" type="CheckButton" parent="."]
+[node name="EnableButton" type="CheckButton" parent="HSplitContainer/Panel"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -40.0
+offset_left = -116.5
 offset_top = 58.0
-offset_right = 63.0
+offset_right = -13.5
 offset_bottom = 89.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Activar"
 metadata/_edit_group_ = true
 
-[node name="Timer" type="Timer" parent="."]
-wait_time = 30.0
-autostart = true
-
-[node name="ClockLabel" type="Label" parent="."]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -18.0
-offset_top = -139.0
-offset_right = 22.0
-offset_bottom = -116.0
+[node name="ClockLabel" type="Label" parent="HSplitContainer/Panel"]
+layout_mode = 2
+offset_left = 351.0
+offset_top = 312.0
+offset_right = 499.0
+offset_bottom = 335.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "00:00"
 
-[connection signal="text_changed" from="TimeEdit" to="." method="_on_time_edit_text_changed"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="pressed" from="HSplitContainer/VBoxContainer/WebButton" to="." method="_on_web_button_pressed"]
+[connection signal="text_changed" from="HSplitContainer/Panel/TimeEdit" to="." method="_on_time_edit_text_changed"]

@@ -3,8 +3,8 @@ extends Control
 var alarm_time: String = '09:48'
 
 @onready var audio_player: AudioStreamPlayer2D = $AudioPlayer
-@onready var clock_label: Label = $ClockLabel
-@onready var time_edit: LineEdit = $TimeEdit
+@onready var clock_label: Label = $HSplitContainer/Panel/ClockLabel
+@onready var time_edit: LineEdit = $HSplitContainer/Panel/TimeEdit
 
 func _ready():
 	alarm_time = time_edit.text
@@ -39,3 +39,7 @@ func _on_clock_label_text_changed() -> void:
 
 func _on_time_edit_text_changed(new_text: String) -> void:
 	alarm_time = time_edit.text
+
+
+func _on_web_button_pressed() -> void:
+	OS.shell_open("https://godotengine.org/")
