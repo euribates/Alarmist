@@ -6,27 +6,26 @@ var alarm_time: String = '09:48'
 @onready var clock_label: Label = $HSplitContainer/Panel/ClockLabel
 @onready var time_edit: LineEdit = $HSplitContainer/Panel/TimeEdit
 
+func set_clock() -> Dictionary:
+	var dt: Dictionary = Time.get_datetime_dict_from_system()
+	clock_label.text = "{hour}:{minute}:{second}".format({
+		'hour': '%02d' % dt['hour'],
+		'minute': '%02d' % dt['minute'],
+		'second': '%02d' % dt['second'],
+	})
+	return dt
+	
+
 func _ready():
 	alarm_time = time_edit.text
-	var ahora: Dictionary = Time.get_datetime_dict_from_system()
-	clock_label.text = "{hour}:{minute}".format(ahora)
+	set_clock()
+	
 	
 func _on_timer_timeout() -> void:
 	print('Timeout', alarm_time)
-	var ahora: Dictionary = Time.get_datetime_dict_from_system()
+	var ahora: Dictionary = set_clock()
 	var hour = int(alarm_time.get_slice(':', 0))
 	var minute = int(alarm_time.get_slice(':', 1))
-	clock_label.text = "{hour}:{minute}".format(ahora)
-	print('hour: {0}  ==  {1} ({2})'.format([
-		hour,
-		ahora['hour'],
-		hour == ahora['hour'],
-		]))	
-	print('hour: {0}  ==  {1} ({2})'.format([
-		minute,
-		ahora['minute'],
-		minute == ahora['minute']
-		]))	
 	if (hour == ahora['hour']) and (minute == ahora['minute']):
 		print('Sonar la alarma')
 		audio_player.play()
