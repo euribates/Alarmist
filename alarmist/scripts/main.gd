@@ -2,6 +2,7 @@ extends Control
 
 var alarm_time: String = '09:48'
 
+@onready var timer: Timer = $Timer
 @onready var audio_player: AudioStreamPlayer2D = $AudioPlayer
 @onready var clock_label: Label = $HSplitContainer/Panel/ClockLabel
 @onready var time_edit: LineEdit = $HSplitContainer/Panel/TimeEdit
@@ -19,6 +20,7 @@ func set_clock() -> Dictionary:
 func _ready():
 	alarm_time = time_edit.text
 	set_clock()
+	timer
 	
 	
 func _on_timer_timeout() -> void:
