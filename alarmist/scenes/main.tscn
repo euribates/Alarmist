@@ -1,11 +1,11 @@
-[gd_scene load_steps=4 format=3 uid="uid://cjc3jlr0irj7p"]
+[gd_scene format=3 uid="uid://cjc3jlr0irj7p"]
 
 [ext_resource type="Script" uid="uid://8sx5wtt2xboh" path="res://scripts/main.gd" id="1_o5qli"]
 [ext_resource type="AudioStream" uid="uid://b7h6j0v1xy2pk" path="res://sounds/8footdino_on_scratch-alarm-301729.mp3" id="2_0wfyh"]
 
 [sub_resource type="SystemFont" id="SystemFont_0wfyh"]
 
-[node name="Main" type="Control"]
+[node name="Main" type="Control" unique_id=627194339]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,81 +13,124 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_o5qli")
+metadata/_edit_vertical_guides_ = [425.0]
 
-[node name="AudioPlayer" type="AudioStreamPlayer2D" parent="."]
+[node name="AudioPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1768702555]
 stream = ExtResource("2_0wfyh")
 
-[node name="Timer" type="Timer" parent="."]
+[node name="Timer" type="Timer" parent="." unique_id=192434554]
 wait_time = 10.0
 autostart = true
 
-[node name="HSplitContainer" type="HSplitContainer" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-split_offset = 110
-
-[node name="VBoxContainer" type="VBoxContainer" parent="HSplitContainer"]
-layout_mode = 2
-
-[node name="WebButton" type="Button" parent="HSplitContainer/VBoxContainer"]
-layout_mode = 2
-text = "Open Godot Web"
-
-[node name="Panel" type="Panel" parent="HSplitContainer"]
-layout_mode = 2
-
-[node name="TimeEdit" type="LineEdit" parent="HSplitContainer/Panel"]
+[node name="HSplitContainer" type="HSplitContainer" parent="." unique_id=1455006394]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -140.5
-offset_top = -96.0
-offset_right = -12.5
-offset_bottom = -42.0
+offset_left = -576.0
+offset_top = -324.0
+offset_right = 579.0
+offset_bottom = 319.0
+grow_horizontal = 2
+grow_vertical = 2
+split_offsets = PackedInt32Array(141)
+split_offset = 141
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HSplitContainer" unique_id=939679055]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="WebButton" type="Button" parent="HSplitContainer/VBoxContainer" unique_id=918265161]
+layout_mode = 2
+text = "Open Godot Web"
+
+[node name="pbTest" type="Button" parent="HSplitContainer/VBoxContainer" unique_id=1244352895]
+layout_mode = 2
+text = "Test sound"
+
+[node name="pbStop" type="Button" parent="HSplitContainer/VBoxContainer" unique_id=1139268683]
+layout_mode = 2
+text = "Stop sound"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HSplitContainer" unique_id=1932401954]
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="HSplitContainer/HBoxContainer" unique_id=1813638865]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TimeEdit" type="LineEdit" parent="HSplitContainer/HBoxContainer/Panel" unique_id=2000427449]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.5
+offset_top = -144.0
+offset_right = -252.5
+offset_bottom = -90.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = SubResource("SystemFont_0wfyh")
 theme_override_font_sizes/font_size = 32
 text = "09:00"
 
-[node name="EnableButton" type="CheckButton" parent="HSplitContainer/Panel"]
+[node name="EnableButton" type="CheckButton" parent="HSplitContainer/HBoxContainer/Panel" unique_id=1372561895]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -116.5
-offset_top = 58.0
-offset_right = -13.5
-offset_bottom = 89.0
+offset_left = -373.0
+offset_top = -36.5
+offset_right = -235.5
+offset_bottom = 4.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Activar"
 metadata/_edit_group_ = true
 
-[node name="ClockLabel" type="Label" parent="HSplitContainer/Panel"]
+[node name="ClockLabel" type="Label" parent="HSplitContainer/HBoxContainer/Panel" unique_id=397850912]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -95.0
-offset_top = -139.0
-offset_right = -54.0
-offset_bottom = -116.0
+offset_left = -436.5
+offset_top = -282.0
+offset_right = -242.0
+offset_bottom = -223.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "00:00"
+theme_override_font_sizes/font_size = 43
+text = "00:00:00"
+
+[node name="lblClock" type="Label" parent="HSplitContainer/HBoxContainer/Panel" unique_id=3852116]
+layout_mode = 0
+offset_left = 271.0
+offset_top = 61.0
+offset_right = 405.0
+offset_bottom = 110.0
+text = "Reloj
+"
+
+[node name="Label" type="Label" parent="HSplitContainer/HBoxContainer/Panel" unique_id=2025146264]
+layout_mode = 0
+offset_left = 277.0
+offset_top = 190.0
+offset_right = 333.0
+offset_bottom = 239.0
+text = "Alarma
+"
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="pressed" from="HSplitContainer/VBoxContainer/WebButton" to="." method="_on_web_button_pressed"]
-[connection signal="text_changed" from="HSplitContainer/Panel/TimeEdit" to="." method="_on_time_edit_text_changed"]
+[connection signal="pressed" from="HSplitContainer/VBoxContainer/pbTest" to="." method="_on_pb_test_pressed"]
+[connection signal="button_up" from="HSplitContainer/VBoxContainer/pbStop" to="." method="_on_pb_stop_button_up"]
+[connection signal="text_changed" from="HSplitContainer/HBoxContainer/Panel/TimeEdit" to="." method="_on_time_edit_text_changed"]
+[connection signal="toggled" from="HSplitContainer/HBoxContainer/Panel/EnableButton" to="." method="_on_enable_button_toggled"]
